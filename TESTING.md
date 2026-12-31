@@ -21,7 +21,8 @@ Honest notes on what was checked and how. Update this file whenever you test som
 | 14 Arabic requests on an 11-column report | live APEX 26.2 with Claude through the APEX AI service | 13 correct, 1 too narrow (hint did not define "high") |
 | Guard design (switch, budget, log) | live APEX 26.2 | Worked |
 | This generic guard template | local database with stand-ins for the APEX_AI types | Compiled and behaved as designed |
-| v2 additions (`closed_reason`, `max_prompt_chars`, e-mail mask) on a live application | not yet | Open |
+| Refusal on a live APEX 26.2.2 application: switch on, price 0 (closed reason NO_PRICE), one Arabic request from the AI search box | live, 2026-12-31 | Refused; the usage log stayed empty; switch closed again. APEX showed its generic error, not the guard's message |
+| `max_prompt_chars` and the e-mail mask on a live application | not yet | Open |
 
 ## Known limits
 - `regexp_like` runs in JavaScript: back-references and Oracle match flags are not translated.
