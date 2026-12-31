@@ -1,0 +1,15 @@
+no	request (translate to your users language)	expected setting
+1	Show only the high-need requests	filter that includes every high level
+2	Oldest waiting first	sort by days open, descending
+3	Requests waiting more than thirty days	filter days open > 30, number written as a word
+4	Colour in yellow every request with a score above 70	row highlight score > 70
+5	Split the report by region	control break on region
+6	How many requests of each type?	group by type, count
+7	Draw the number of requests per region	chart, count by region
+8	Hide the decision and status columns	two columns hidden
+9	Medical requests not scored yet	filter type and score is null
+10	Average score per region	group by region, average
+11	Add a column with weeks waiting	computation, days / 7
+12	Put the report back as it was	reset
+13	Why did requests increase this month?	declined, no invented reason
+14	just last weeks posts	filter on date, dialect and a spelling mistake

@@ -1,0 +1,18 @@
+/* ir-cards.css v2. Cards for the interactive report Detail view.
+   Colours come from Universal Theme variables, so light and dark theme styles both work.
+   The values after the commas are used only outside Universal Theme. */
+.irc{--ink:var(--ut-body-text-color,CanvasText);--paper:var(--ut-component-background-color,Canvas);--accent:var(--ut-palette-primary,#0b6bcb);
+--quiet:color-mix(in srgb,var(--ink) 74%,var(--paper));--line:color-mix(in srgb,var(--ink) 22%,var(--paper));
+list-style:none;margin:0;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+@supports not (color:color-mix(in srgb,red 50%,blue)){.irc{--quiet:var(--ink);--line:currentColor}}
+.irc-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:16px;background:var(--paper);border:1px solid var(--line);border-block-start:3px solid var(--accent);border-radius:var(--ut-component-border-radius,8px);color:var(--ink);text-align:start}
+.irc-card h3{margin:0;font-size:var(--u-font-size-lg,1.125rem);line-height:1.5;font-weight:700;overflow-wrap:anywhere}
+.irc-tags{display:flex;flex-wrap:wrap;gap:6px}
+.irc-tags span{padding:2px 10px;border:1px solid var(--line);border-radius:99px;font-size:var(--u-font-size-xs,.75rem);line-height:1.5}
+.irc dl{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0}.irc dt{font-size:var(--u-font-size-xs,.75rem);font-weight:400;color:var(--quiet)}.irc dd{margin:0;font-weight:700}
+.irc-body{margin:0;line-height:1.7;overflow-wrap:anywhere}
+.irc-meta{display:flex;flex-wrap:wrap;margin:auto 0 0;font-size:var(--u-font-size-xs,.75rem);color:var(--quiet)}
+.irc-meta span:not(:last-child)::after{content:"·";margin-inline:6px}
+.irc-card .is-off,.irc-tags span:empty,.irc dl div:has(dd:empty),.irc-meta span:empty{display:none}
+/* a cell highlight inside a card: keep it a small rounded patch */
+.irc [data-c][style*="background"]{border-radius:4px;padding-inline:4px}

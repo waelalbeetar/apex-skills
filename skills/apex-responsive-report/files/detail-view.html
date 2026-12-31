@@ -1,0 +1,18 @@
+<!-- ir-cards v2. Paste the three parts into Region > Attributes > Detail View. -->
+<!-- Before Rows -->
+<ul class="irc">
+
+<!-- For Each Row. Keep "Escape special characters" on for every column.
+     data-c = the column alias, so ir-cards.js can colour or hide that part.
+     data-v = an optional machine value for the rule check, when the shown text has its own format. -->
+<li class="irc-card">
+<div class="irc-tags"><span data-c="STATUS">#STATUS#</span><span data-c="CATEGORY">#CATEGORY#</span></div>
+<h3 data-c="TITLE">#TITLE#</h3>
+<i hidden data-c="ID">#ID#</i>
+<dl><div><dt>#SCORE_LABEL#</dt><dd data-c="SCORE">#SCORE#</dd></div><div><dt>#DAYS_OPEN_LABEL#</dt><dd data-c="DAYS_OPEN">#DAYS_OPEN#</dd></div></dl>
+<p class="irc-body" data-c="NOTES">#NOTES#</p>
+<p class="irc-meta"><span data-c="REGION">#REGION#</span><span data-c="CREATED_ON" data-v="#CREATED_ON_ISO#">#CREATED_ON#</span></p>
+</li>
+
+<!-- After Rows -->
+</ul>
