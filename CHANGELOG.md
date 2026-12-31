@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 (2026-12-31)
+- Cards: titles and values inherit the card colour, so they stay readable on dark theme styles (found in a live test).
+- `irAutoView`: only real view buttons (report, icon, detail, chart, group by, pivot) are remembered as the user's choice.
+- `IR_CARD_STYLE`: `c_auth` may be null for pages without an authorization scheme.
+- TESTING.md: results of the live test on a car rental application.
+
 ## 2.0.0 (2026-12-31)
 ### apex-responsive-report
 - Cards now evaluate `like`, `not like`, `regexp_like` (with Oracle POSIX classes), `not between`, `is in the next` and `is not in the next`.

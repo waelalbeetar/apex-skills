@@ -9,8 +9,11 @@ Honest notes on what was checked and how. Update this file whenever you test som
 | Readable text colour on 10 highlight backgrounds, light and dark (WCAG 4.5:1) | same unit test | Pass |
 | Numeric row highlight, hidden columns and reset carried into the cards (v1) | live APEX 26.2 application | Pass |
 | Text, date, range, empty-value and cell rules in the cards (v1) | simulated page only | Pass |
-| v2 rules (`like`, `regexp_like`, `is in the next`) in a live application | not yet | Open |
-| Dark theme style in a live application | not yet | Open |
+| v2 in a live APEX 26.2 application (27 vehicles): row rule `Daily Price > 180` on a currency-formatted column, `like 'BMW%'`, date `is in the last 30 days` with `data-v` on a DD-MON-YYYY display | live, 2026-12-31 | Pass: cards match the table |
+| Phone view picked automatically, user's choice not overwritten | live page with the media query emulated (the browser window could not be narrowed) | Pass |
+| Dark colours | live page with dark Universal Theme variables injected (not a saved dark theme style) | Found and fixed: card titles kept the theme's dark heading colour. Highlighted cards measured 9.9:1 and 17.3:1 |
+| `regexp_like` in a live application | not yet | Open |
+| A saved dark theme style (for example Vita - Dark) | not yet | Open |
 
 ## apex-ai-report
 | Check | How | Result |

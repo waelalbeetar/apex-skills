@@ -35,7 +35,7 @@
       // remember the user's own choice and never override it
       el.on('click', '[data-view],[id$="_view"]', function () {
         if (auto) { return; }
-        var v = $(this).attr('data-view') || (String(this.id).match(/_([a-z]+)_view$/) || [])[1];
+        var v = $(this).attr('data-view') || (String(this.id).match(/_(report|icon|detail|chart|group_by|pivot)_view$/) || [])[1];
         if (v) { done = true; save(String(v).toLowerCase()); }
       });
       el.on('interactivegridviewchange', function (e, d) { if (!auto && done) { save(d.view); } });

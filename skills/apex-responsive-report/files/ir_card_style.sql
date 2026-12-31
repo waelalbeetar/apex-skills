@@ -1,13 +1,14 @@
 -- On-demand page process IR_CARD_STYLE (ir-cards v2).
 -- Returns the caller's own report settings for one region: highlight rules and shown columns. No row data.
--- Replace MY_PAGE_ACCESS with the authorization scheme of the page.
+-- Set c_auth to the authorization scheme of the page, or to null when the page has none
+-- (then only a signed-in session of this application can call it).
 declare
   c_auth   constant varchar2(255) := 'MY_PAGE_ACCESS';
   l_region number; l_report number; l_session number; l_cols varchar2(32767);
   procedure empty_ is begin htp.p('{"hl":[],"cols":[]}'); end;
 begin
   owa_util.mime_header('application/json', false); owa_util.http_header_close;
-  if not apex_authorization.is_authorized(c_auth) then empty_; return; end if;
+  if c_auth is not null and not apex_authorization.is_authorized(c_auth) then empty_; return; end if;
 
   select region_id into l_region from apex_application_page_regions
    where application_id = :APP_ID and page_id = :APP_PAGE_ID and static_id = apex_application.g_x01;
