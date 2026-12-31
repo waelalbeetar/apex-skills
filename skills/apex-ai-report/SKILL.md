@@ -25,6 +25,13 @@ Check the current documentation before you repeat this promise to anyone.
 8. **Run the test set** in `files/prompts.tsv`, resetting the report between requests. Set a cost ceiling before you begin.
 9. **Switch off** and confirm it. Opening it for real users is the owner's decision.
 
+## More than one language
+The same report can take requests in English, Arabic and Turkish (or any set of languages):
+- **Hint:** write the report hint once, in English, and list the words users type in each language next to the column and value they mean. See `files/report-hint-template.md`.
+- **Messages:** the guard reads `AI_GUARD_CLOSED` and `AI_GUARD_TOO_LONG` from Shared Components > Text Messages in the session language, and falls back to English. `files/messages.sql` creates them, with the page notes `AI_SEARCH_NOTE` and `AI_SEARCH_OFF`, in the three languages. Show the notes with `&APP_TEXT$AI_SEARCH_NOTE.` in a static region.
+- **Test set:** `files/prompts.tsv` has every request in the three languages. Run each language, not only the first.
+- **Translated applications:** text messages work in the primary and in every translated application. A new page reaches a translated application only after you seed and publish the translation again.
+
 ## What to expect
 One trial, 11 columns, 12 rows, Arabic requests, Claude Sonnet 5 through the APEX AI service:
 - 14 of 14 requests produced a sensible setting or a correct refusal. One was too narrow: "high need" kept one of two high levels, because the hint did not define "high".

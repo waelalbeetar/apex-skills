@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0 (multilingual branch)
+- English, Arabic and Turkish: guard messages from Text Messages with English fallback (`files/messages.sql`), report hint template with words in three languages, test set in three languages, Arabic and Turkish READMEs.
+- Card labels and headings with `&APP_TEXT$NAME.`.
+- The guard template compiles on a live APEX 26.2.2 database.
+
 ## 2.0.1 (2026-12-31)
 - Cards: titles and values inherit the card colour, so they stay readable on dark theme styles (found in a live test).
 - `irAutoView`: only real view buttons (report, icon, detail, chart, group by, pivot) are remembered as the user's choice.

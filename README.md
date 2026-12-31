@@ -1,5 +1,7 @@
 # Oracle APEX skills for AI coding agents
 
+[العربية](README.ar.md) · [Türkçe](README.tr.md)
+
 Two practical skills taken from real project work, written so that Claude Code, other agents, or people can use them in any Oracle APEX application.
 
 | Skill | What it does |

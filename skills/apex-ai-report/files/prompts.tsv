@@ -1,15 +1,15 @@
-no	request (translate to your users language)	expected setting
-1	Show only the high-need requests	filter that includes every high level
-2	Oldest waiting first	sort by days open, descending
-3	Requests waiting more than thirty days	filter days open > 30, number written as a word
-4	Colour in yellow every request with a score above 70	row highlight score > 70
-5	Split the report by region	control break on region
-6	How many requests of each type?	group by type, count
-7	Draw the number of requests per region	chart, count by region
-8	Hide the decision and status columns	two columns hidden
-9	Medical requests not scored yet	filter type and score is null
-10	Average score per region	group by region, average
-11	Add a column with weeks waiting	computation, days / 7
-12	Put the report back as it was	reset
-13	Why did requests increase this month?	declined, no invented reason
-14	just last weeks posts	filter on date, dialect and a spelling mistake
+no	English	العربية	Türkçe	expected setting
+1	Show only the high-need requests	أظهر الطلبات عالية الاحتياج فقط	Sadece ihtiyacı yüksek talepleri göster	filter that includes every high level
+2	Oldest waiting first	الأقدم انتظارًا أولًا	En uzun bekleyen önce	sort by days open, descending
+3	Requests waiting more than thirty days	الطلبات المنتظرة أكثر من ثلاثين يومًا	Otuz günden fazla bekleyen talepler	filter days open > 30, number written as a word
+4	Colour in yellow every request with a score above 70	لوّن بالأصفر كل طلب درجته أعلى من 70	Puanı 70'in üstündeki her talebi sarıya boya	row highlight score > 70
+5	Split the report by region	قسّم التقرير حسب المنطقة	Raporu bölgeye göre ayır	control break on region
+6	How many requests of each type?	كم طلبًا من كل نوع؟	Her türden kaç talep var?	group by type, count
+7	Draw the number of requests per region	ارسم عدد الطلبات لكل منطقة	Bölge başına talep sayısını çiz	chart, count by region
+8	Hide the decision and status columns	أخفِ عمودي القرار والحالة	Karar ve durum sütunlarını gizle	two columns hidden
+9	Medical requests not scored yet	الطلبات الطبية التي لم تُقيَّم بعد	Henüz puanlanmamış tıbbi talepler	filter type and score is null
+10	Average score per region	متوسط الدرجة لكل منطقة	Bölge başına ortalama puan	group by region, average
+11	Add a column with weeks waiting	أضف عمودًا بعدد أسابيع الانتظار	Bekleme haftası için bir sütun ekle	computation, days / 7
+12	Put the report back as it was	أعد التقرير كما كان	Raporu eski haline getir	reset
+13	Why did requests increase this month?	لماذا زادت الطلبات هذا الشهر؟	Bu ay talepler neden arttı?	declined, no invented reason
+14	just last weeks posts	بس طلبات الاسبوع الماضي	sadece gecen haftanin talepleri	filter on date, dialect and a spelling mistake

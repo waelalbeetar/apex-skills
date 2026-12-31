@@ -20,7 +20,7 @@ Honest notes on what was checked and how. Update this file whenever you test som
 |---|---|---|
 | 14 Arabic requests on an 11-column report | live APEX 26.2 with Claude through the APEX AI service | 13 correct, 1 too narrow (hint did not define "high") |
 | Guard design (switch, budget, log) | live APEX 26.2 | Worked |
-| This generic guard template | local database with stand-ins for the APEX_AI types | Compiled and behaved as designed |
+| This guard template | compiled on a live APEX 26.2.2 database (as VR_AI_GUARD), against the real APEX_AI handler types | Valid; `closed_reason` returned OFF with the switch off |
 | v2 additions (`closed_reason`, `max_prompt_chars`, e-mail mask) on a live application | not yet | Open |
 
 ## Known limits

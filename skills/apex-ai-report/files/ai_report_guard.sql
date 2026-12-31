@@ -43,6 +43,13 @@ end;
 create or replace package body ai_report_guard as
   g_t0 number;
 
+  -- a text message in the session language (Shared Components > Text Messages), English when it is missing
+  function msg_(p_name varchar2, p_default varchar2) return varchar2 is
+    l varchar2(4000) := apex_lang.message(p_name);
+  begin
+    return case when l is null or l = p_name then p_default else l end;
+  end;
+
   function closed_reason(p_first in boolean default true) return varchar2 is
     s ai_settings%rowtype; l_cost number; l_n number;
   begin
@@ -71,14 +78,14 @@ create or replace package body ai_report_guard as
     g_t0 := dbms_utility.get_time;
     -- the first call of a request counts against the user's daily limit; later calls only against the budget
     if allowed_yn(nvl(p_param.invocation, 1) <= 1) <> 'Y' then
-      raise_application_error(-20100, 'The assistant is not available now.');
+      raise_application_error(-20100, msg_('AI_GUARD_CLOSED', 'The assistant is not available now.'));
     end if;
     select max_prompt_chars into l_max from ai_settings;
     i := p_result.request.messages.first;
     while i is not null loop
       if p_result.request.messages(i).chat_role = apex_ai.c_role_user then
         l_msg := p_result.request.messages(i).message;
-        if length(l_msg) > l_max then raise_application_error(-20101, 'Please write a shorter request.'); end if;
+        if length(l_msg) > l_max then raise_application_error(-20101, msg_('AI_GUARD_TOO_LONG', 'Please write a shorter request.')); end if;
         -- mask e-mail addresses, then long numbers typed in Western, Arabic or Persian digits
         l_msg := regexp_replace(l_msg, '[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}', '***');
         l_msg := regexp_replace(l_msg, '[0123456789٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹]{7,}', '***');

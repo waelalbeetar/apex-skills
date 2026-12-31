@@ -32,6 +32,9 @@ Built for APEX 26.x with Universal Theme. Right-to-left and left-to-right safe, 
    ```
 9. If two regions show the same report (for example with and without AI), call both functions for each and pass one shared `key` to `irAutoView`, so that the user's choice is kept.
 
+## Labels in more than one language
+Put card labels and column headings in Shared Components > Text Messages and use them with `&APP_TEXT$NAME.`, for example `<dt>&APP_TEXT$DAILY_PRICE.</dt>` in the Detail template and `&APP_TEXT$DAILY_PRICE.` as the column heading. One page then shows English, Arabic or Turkish by the session language, and the cards follow right to left by themselves.
+
 ## Rules
 - The screen size picks the first view only. When the user picks a view, keep it for the browser session.
 - Keep one report. Do not add an interactive grid or a tab only to get a second look.
