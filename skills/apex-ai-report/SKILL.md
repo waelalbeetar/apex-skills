@@ -47,7 +47,7 @@ These are figures from one small trial. Measure your own.
 - An empty result can be right. Check the data before you call it an error.
 - Convert spending limits to requests for the owner: a budget of 20 USD is about 160 requests at 0.12 USD.
 - The handlers in AI Attributes apply to the whole application. If other pages of the same application call the AI service, the switch and the budget close them too. Decide that before you link the guard, and test those pages as well.
-- A request handler error is the refusal. Keep its message short and in the users' language; it is what they read.
+- A request handler error is the refusal, but APEX 26.2 shows its own "An unexpected error occurred" in the assistant panel, not your message. To show yours, add an error handling function (Application Definition > Error Handling) that returns your text when `p_error.ora_sqlcode` is -20100 or -20101, and say beside the search field when the assistant is closed.
 
 ## Tested
 See `TESTING.md` in the repository for what was checked live and what is still open.
