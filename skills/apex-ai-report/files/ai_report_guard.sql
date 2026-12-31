@@ -1,8 +1,8 @@
 -- ai_report_guard v2. Guard for the APEX AI chat requests of one application.
 -- A template: adapt the names, compile, then test the refusal before anyone uses it.
 -- Put the two procedure names in Shared Components > AI Attributes, in the same save as the AI service.
--- The handler record types and their fields were checked against the APEX_AI package specification
--- of the target APEX version; check them again on yours (see SKILL.md, step 4).
+-- Read the handler record types in the APEX_AI package specification of your APEX version before compiling,
+-- and adjust any field name that differs (see SKILL.md, step 4).
 
 create table ai_usage_log (
   id            number generated always as identity primary key,
